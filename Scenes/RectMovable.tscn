@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://yf7xapjpli30"]
+
+[ext_resource type="Script" uid="uid://p6rgibec4ccf" path="res://Scripts/RectMovable.gd" id="1_fvwbj"]
+[ext_resource type="Texture2D" uid="uid://d063dgymjfq1p" path="res://Assets/Images/Objects/Movables.png" id="2_dc44k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqryn"]
+atlas = ExtResource("2_dc44k")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ao4h1"]
+size = Vector2(64, 64)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mqryn"]
+radius = 48.0
+
+[node name="RectMovable" type="RigidBody2D" unique_id=1110211081 groups=["Pushables"]]
+process_mode = 4
+z_index = 1
+collision_layer = 16
+collision_mask = 31
+mass = 0.5
+script = ExtResource("1_fvwbj")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2132511219]
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_mqryn")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1268157301]
+show_behind_parent = true
+shape = SubResource("RectangleShape2D_ao4h1")
+
+[node name="Detector" type="Area2D" parent="." unique_id=1865583122]
+show_behind_parent = true
+collision_layer = 16
+collision_mask = 8
+input_pickable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Detector" unique_id=2137496270]
+shape = SubResource("CircleShape2D_mqryn")
+debug_color = Color(0.6156863, 0.35686275, 1, 0.41960785)
+
+[connection signal="body_entered" from="Detector" to="." method="when_collided"]

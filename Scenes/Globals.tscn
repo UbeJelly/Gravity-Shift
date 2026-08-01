@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://jyvgdqubtjx7"]
+
+[ext_resource type="Script" uid="uid://ca86dddkx0sul" path="res://Scripts/Globals.gd" id="1_18ypc"]
+[ext_resource type="AudioStream" uid="uid://byfep3wowuwnn" path="res://Assets/Audio/BGM/Space Fleet Rejects.mp3" id="2_t1ydv"]
+[ext_resource type="AudioStream" uid="uid://c1y7umwi6e7xa" path="res://Assets/Audio/SFX/vibraphone_chime_quick.wav" id="3_jbomx"]
+
+[node name="Globals" type="Node" unique_id=660129471]
+script = ExtResource("1_18ypc")
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=346257939]
+stream = ExtResource("2_t1ydv")
+volume_db = -3.0
+autoplay = true
+parameters/looping = true
+
+[node name="DoneSFX" type="AudioStreamPlayer" parent="." unique_id=1481919642]
+stream = ExtResource("3_jbomx")
+volume_db = 0.75

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c4oettcifbb5i"]
+
+[ext_resource type="Script" uid="uid://bp76mx7gswqqo" path="res://Scripts/Exosaur.gd" id="1_lfvme"]
+[ext_resource type="Texture2D" uid="uid://bu6ww8x4arvb6" path="res://Assets/Images/Actors/Enemy/Exosaur.png" id="2_lfvme"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7k56"]
+atlas = ExtResource("2_lfvme")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmlbq"]
+atlas = ExtResource("2_lfvme")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouvjj"]
+atlas = ExtResource("2_lfvme")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn7b6"]
+atlas = ExtResource("2_lfvme")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ouvjj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7k56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmlbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouvjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fn7b6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqryn"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wy31b"]
+radius = 20.0
+
+[node name="Exosaur" type="CharacterBody2D" unique_id=149619656 groups=["Enemies"]]
+process_mode = 4
+z_index = 2
+scale = Vector2(2, 2)
+collision_layer = 4
+collision_mask = 31
+script = ExtResource("1_lfvme")
+
+[node name="Skin" type="AnimatedSprite2D" parent="." unique_id=1386437838]
+sprite_frames = SubResource("SpriteFrames_ouvjj")
+autoplay = "default"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1171233712]
+show_behind_parent = true
+shape = SubResource("RectangleShape2D_mqryn")
+
+[node name="Detector" type="Area2D" parent="." unique_id=1408689805]
+show_behind_parent = true
+collision_layer = 0
+collision_mask = 24
+input_pickable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Detector" unique_id=1099141779]
+shape = SubResource("CircleShape2D_wy31b")
+debug_color = Color(0.61736375, 0.3569567, 1, 0.41960785)
+
+[connection signal="area_entered" from="Detector" to="." method="when_collided"]
+[connection signal="body_entered" from="Detector" to="." method="when_collided"]

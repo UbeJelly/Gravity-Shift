@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlpfjeyvu8v8"]
+
+[ext_resource type="Script" uid="uid://d31lrv5ii4j2q" path="res://Scripts/Particles.gd" id="1_m07cm"]
+
+[node name="Particles" type="CanvasLayer" unique_id=1303178676]
+script = ExtResource("1_m07cm")

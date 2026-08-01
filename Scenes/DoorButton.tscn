@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://di2omjqhr821x"]
+
+[ext_resource type="Script" uid="uid://b3t6pibnh56w1" path="res://Scripts/DoorButton.gd" id="1_66578"]
+[ext_resource type="Texture2D" uid="uid://b0yo2fbf01tgu" path="res://Assets/Images/Levels/Tiles/Ship.png" id="3_0stpd"]
+[ext_resource type="AudioStream" uid="uid://di7cf3kgknpqi" path="res://Assets/Audio/SFX/hydraulic_up.wav" id="3_66578"]
+[ext_resource type="AudioStream" uid="uid://dnbxy7f45gmf0" path="res://Assets/Audio/SFX/toggle_on.wav" id="4_k0bmc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tj5wv"]
+atlas = ExtResource("3_0stpd")
+region = Rect2(64, 224, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rrr5"]
+atlas = ExtResource("3_0stpd")
+region = Rect2(128, 224, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_or7tv"]
+atlas = ExtResource("3_0stpd")
+region = Rect2(192, 224, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_133si"]
+atlas = ExtResource("3_0stpd")
+region = Rect2(256, 224, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tj5wv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tj5wv")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rrr5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_or7tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_133si")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqryn"]
+size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ienac"]
+atlas = ExtResource("3_0stpd")
+region = Rect2(0, 288, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esopp"]
+atlas = ExtResource("3_0stpd")
+region = Rect2(0, 320, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ienac"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ienac")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esopp")
+}],
+"loop": 0,
+"name": &"pressed",
+"speed": 1.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_mqryn"]
+points = PackedVector2Array(12, 12, -16, 12, -12, 8, 8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wy31b"]
+size = Vector2(16, 8)
+
+[node name="DoorButton" type="Node2D" unique_id=1891642521]
+script = ExtResource("1_66578")
+
+[node name="Door" type="AnimatedSprite2D" parent="." unique_id=565171390]
+position = Vector2(1136, 624)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_tj5wv")
+
+[node name="Portal" type="Area2D" parent="Door" unique_id=429368352]
+collision_layer = 32
+input_pickable = false
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Door/Portal" unique_id=1391157798]
+shape = SubResource("RectangleShape2D_mqryn")
+debug_color = Color(0.79607844, 0.81960785, 0, 0.74509805)
+
+[node name="Button" type="AnimatedSprite2D" parent="." unique_id=918088783]
+z_index = 1
+position = Vector2(640, 640)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ienac")
+offset = Vector2(12, 0)
+
+[node name="Floor" type="StaticBody2D" parent="Button" unique_id=323032147]
+collision_layer = 8
+collision_mask = 21
+
+[node name="Collision" type="CollisionShape2D" parent="Button/Floor" unique_id=1884858114]
+shape = SubResource("ConvexPolygonShape2D_mqryn")
+debug_color = Color(0.8352941, 0, 0.9372549, 0.41960785)
+
+[node name="Detector" type="Area2D" parent="Button" unique_id=349336131]
+collision_layer = 2
+collision_mask = 21
+input_pickable = false
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="Button/Detector" unique_id=1016262513]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_wy31b")
+debug_color = Color(0.7947835, 0.82120264, 0, 0.74509805)
+
+[node name="OpenSFX" type="AudioStreamPlayer" parent="." unique_id=2124629591]
+stream = ExtResource("3_66578")
+
+[node name="PressFX" type="AudioStreamPlayer" parent="." unique_id=313534907]
+stream = ExtResource("4_k0bmc")
+
+[connection signal="body_entered" from="Door/Portal" to="." method="_Player_entered_Portal"]
+[connection signal="body_entered" from="Button/Detector" to="." method="Button_pressed"]

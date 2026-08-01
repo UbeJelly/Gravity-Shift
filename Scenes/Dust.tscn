@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://tytscwf28nd6"]
+
+[ext_resource type="Texture2D" uid="uid://bde5kw7nscc37" path="res://Assets/Images/Particles/Dust.png" id="1_juf1o"]
+[ext_resource type="Script" uid="uid://c6ogr1v6554ur" path="res://Scripts/Dust.gd" id="2_3mkgc"]
+
+[sub_resource type="Curve" id="Curve_3mkgc"]
+_data = [Vector2(0, 0.39325845), 0.0, 0.0, 0, 0, Vector2(0.31188118, 0.6067416), 1.0832487, 1.0832487, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_juf1o"]
+curve = SubResource("Curve_3mkgc")
+
+[sub_resource type="Curve" id="Curve_esopp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.16831684, 0.64044946), 2.3604496, 2.3604496, 0, 0, Vector2(0.74752474, 0.5393259), -2.1823678, -2.1823678, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_wy31b"]
+curve = SubResource("Curve_esopp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mqryn"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 99.99999
+linear_accel_max = 99.99999
+radial_accel_min = 99.99999
+radial_accel_max = 99.99999
+scale_min = 0.099999994
+scale_max = 0.25
+scale_curve = SubResource("CurveTexture_wy31b")
+alpha_curve = SubResource("CurveTexture_juf1o")
+
+[node name="Dust" type="GPUParticles2D" unique_id=2135577081]
+emitting = false
+amount = 12
+texture = ExtResource("1_juf1o")
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+fixed_fps = 60
+visibility_rect = Rect2(-25, -25, 50, 50)
+process_material = SubResource("ParticleProcessMaterial_mqryn")
+script = ExtResource("2_3mkgc")
+
+[connection signal="finished" from="." to="." method="_on_finished"]
